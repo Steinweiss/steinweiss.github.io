@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--KOPF-->
+<title>Sten Witt Portfolio</title>
+<meta name="description" content="Portfolio von Sten Witt, Visuelle Kommunikation, Bauhaus-Universität Weimar. 3D-Modelle und Filme aus Blender.">
+<meta property="og:title" content="Sten Witt Portfolio">
+<meta property="og:description" content="Portfolio von Sten Witt, Visuelle Kommunikation, Bauhaus-Universität Weimar. 3D-Modelle und Filme aus Blender.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://steinweiss.github.io/">
+<link rel="canonical" href="https://steinweiss.github.io/">
+<meta property="og:image" content="https://steinweiss.github.io/img/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--/KOPF-->
+<link rel="icon" href="img/zeichen.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter Tight";src:url(schrift/inter-tight-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter Tight";src:url(schrift/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{color-scheme:light;--sch:7 10 12;--tinte:#0b1013;--weiss:#f4f7f7;--akz:#ff4a12;--auf:#0b1013;--grund:#8fa1a8;--text:var(--tinte);--plakat:var(--akz);--feldT:#0c1215;--milch:rgb(240 245 246/.56);--blur:blur(10px) saturate(1.15);
+--l:max(3.4vw,16px,env(safe-area-inset-left,0px));--r:max(3.4vw,16px,env(safe-area-inset-right,0px));--unten:calc(env(safe-area-inset-bottom,0px) + clamp(18px,4.6vh,46px));--sp3:calc(var(--l) + (100vw - var(--l) - var(--r))*.68)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{background:var(--grund);color:var(--tinte);font:200 clamp(15px,1.16vw,18px)/1.26 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.004em;font-kerning:normal;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.kopf{position:fixed;z-index:9;inset:0 0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--r) 0 var(--l);display:grid;grid-template-columns:auto 1fr;gap:16px;color:var(--text);font-size:13px;font-weight:680;pointer-events:none;transition:color .25s}
+.kopf.weg{transform:translateY(-120%)}@media(prefers-reduced-motion:no-preference){.kopf{transition:transform .25s,color .25s}}
+.kopf a,.kopf summary{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.kopf nav a:hover,.kopf summary:hover{text-decoration:underline}
+.kopf .marke{display:inline-grid;align-content:start;font-size:16px;font-weight:740;letter-spacing:-.02em;line-height:1.05;padding-top:10px}
+.marke b{font-weight:inherit;display:block}
+.kopf nav{display:flex;justify-self:end;gap:clamp(14px,2.2vw,34px)}
+summary::marker,summary::-webkit-details-marker{content:"";display:none}
+/* Menuefeld: verschwommen und durchscheinend wie das Infofeld auf dem Handy, Schrift immer schwarz */
+#menu{position:relative}#menu div{position:absolute;left:-16px;top:46px;width:max-content;display:grid;padding:6px 16px;background:var(--milch);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--feldT);pointer-events:auto}
+/* Buehne */
+#stage{position:relative;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+#track{position:absolute;inset:0}
+#view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--grund)}
+#grund,#tafel,#bilder,#laden,#schleier,#hinten,#vorn{position:absolute;inset:0;overflow:hidden}
+#hinten,#vorn{width:100%;height:100%;pointer-events:none;display:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-8px}#c:active{cursor:grabbing}#c.zeig{cursor:pointer}
+#vids{position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none}#vids video{position:absolute;width:2px;height:2px}
+#bilder{visibility:hidden}#bilder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}#bilder img.an{opacity:1}
+/* Plakat: Farbflaeche mit seinen Skizzen, die Frau in voller Hoehe rechts */
+#tafel{visibility:hidden;background:var(--plakat)}#tafel .in{position:absolute;inset:0}#tafel img{position:absolute;max-width:none;filter:var(--skizze,none)}
+#tafel .rad{height:103%;width:auto;right:-9.5%;top:0;opacity:.94}#tafel .heck{width:min(30%,520px);left:0;top:10%;opacity:.80}#tafel .dues{width:min(16%,290px);left:33%;top:11%;opacity:.80}
+#schleier{pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(rgb(var(--sch)/.40),transparent 96px),radial-gradient(max(900px,70vw) 62% at var(--schx,0%) 104%,rgb(var(--sch)/.70),rgb(var(--sch)/.42) 48%,transparent 82%)}[data-t=film] .txt p{font-weight:320}[data-t=film] #schleier{opacity:1}[data-t=raum] #schleier{opacity:.85}
+#preis{position:absolute;right:calc(var(--r) + .4vw);top:calc(env(safe-area-inset-top,0px) + 78px);width:clamp(104px,10vw,146px);aspect-ratio:1;border-radius:50%;background:var(--preisF,var(--akz));color:var(--preisT,var(--auf));display:grid;place-content:center;text-align:center;font-weight:760;letter-spacing:-.02em;line-height:.98;font-size:clamp(15px,1.4vw,20px);transform:scale(0)}
+#preis small{display:block;font-size:13px;font-weight:300;letter-spacing:0;margin-bottom:.35em}
+#fail{position:absolute;right:var(--r);bottom:var(--unten);max-width:16em;color:var(--text)}@media(max-width:900px),(max-aspect-ratio:1/1){#fail{display:none}}
+#laden{background:var(--grund);color:var(--text);transition:opacity .7s}#laden p{position:absolute;left:var(--l);bottom:var(--unten)}
+/* Texte: wechseln an derselben Stelle */
+.shot{height:150svh;pointer-events:none}
+.lage{position:fixed;z-index:3;left:0;right:0;top:0;height:100vh;height:100svh;pointer-events:none;color:var(--text);visibility:hidden;transition:visibility 0s .3s,color .25s}.lage.an{visibility:visible;transition:visibility 0s,color .25s}
+.lage .txt,.lage .beleg{opacity:0;transition:opacity .25s}.lage.an .txt,.lage.an .beleg{opacity:1;transition:opacity .4s .12s}
+[data-t=studio]{--knopfT:var(--weiss)}[data-t=film]{--text:var(--weiss)}[data-t=raum]{--text:var(--weiss)}[data-t=plakat]{--text:var(--auf);--knopfT:var(--plakat)}
+.txt{position:absolute;left:var(--l);bottom:var(--unten);width:min(27em,calc(100vw - var(--l) - var(--r)));display:grid;gap:9px;justify-items:start}
+.lage.an .btn,.lage.an .txt a{pointer-events:auto}
+h1,h2{font-size:clamp(20px,1.7vw,27px);line-height:1;font-weight:780;letter-spacing:-.022em;word-spacing:.09em;text-wrap:balance}
+.txt p{max-width:30em;text-wrap:pretty}#strand .txt p{max-width:17em}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:4px;padding:0 20px 0 7px;border:0;border-radius:24px;background:var(--text);color:var(--knopfT,#0b1013);font-weight:700;font-size:13px;cursor:pointer}
+.btn::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--knopf,var(--akz))}
+/* Angaben zur Arbeit: Bezeichnung und Wert, wo sie stehen sagt die jeweilige Fassung */
+.etikett{position:absolute;left:var(--l);right:var(--r);color:var(--feldT);font-variant-numeric:tabular-nums;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .3s}.lage.an .etikett.an{visibility:visible;opacity:1;transition:opacity .4s .12s,visibility 0s}
+.etikett dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.etikett dl>div{display:flex;white-space:nowrap}
+.beleg{position:absolute;left:var(--sp3);right:var(--r);bottom:var(--unten)}.foto,.foto img{display:block;width:100%;height:auto}.beleg figcaption{margin-top:7px}
+/* Unter der Buehne */
+.band{position:relative;overflow:hidden;padding-block:clamp(80px,11vw,170px);padding-left:var(--l);padding-right:var(--r);background:var(--grund);color:var(--tinteU,var(--tinte))}.band .in{position:relative}.muster{position:absolute;inset:0;width:100%;height:100%;display:none}
+/* grosse Versalien brauchen Luft zwischen den Woertern, sonst laufen sie zusammen */
+.satz{font-size:clamp(23px,3.5vw,57px);line-height:1.07;font-weight:700;letter-spacing:-.012em;word-spacing:.20em;max-width:24em;text-wrap:balance}.satz b{font-weight:inherit}@media(min-width:900px){.satz b{white-space:nowrap}}
+.spalten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(16px,2.4vw,40px);margin-top:clamp(48px,8vw,120px)}
+h3{font-size:14px;font-weight:760;margin-bottom:.4em}
+/* ein Wort ueber die ganze Breite, wie Portfolio am Anfang */
+#kontakt h2{font-size:calc((100vw - var(--l) - var(--r))/4.41);line-height:.80;font-weight:720;letter-spacing:-.034em;margin-left:-.047em;white-space:nowrap}
+/* am Ende die knallige Gegenfarbe zum Rot */
+:root{--gegen:#00e8ff}#kontakt{color:var(--gegen)}#kontakt .post{margin-top:clamp(20px,2.6vw,42px)}#kontakt .mail{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(17px,1.45vw,24px);font-weight:300;letter-spacing:.004em;line-height:1.1;text-decoration:underline;text-decoration-thickness:1px;overflow-wrap:anywhere}
+footer{background:var(--grund);color:var(--tinteU,var(--tinte));padding:0 var(--r) calc(env(safe-area-inset-bottom,0px) + 76px) var(--l);font-size:13px;font-weight:300}
+footer>div{border-top:1px solid currentColor;padding-top:8px;display:flex;flex-wrap:wrap;gap:0 32px;align-items:flex-start;justify-content:space-between}
+footer a,footer summary,footer span{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}footer span{cursor:auto}footer summary{text-decoration:underline;text-underline-offset:.28em}footer details p{max-width:34em;padding-bottom:12px}
+#kino{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}#kino video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#kino button{position:absolute;z-index:1;top:calc(env(safe-area-inset-top,0px) + 12px);right:var(--r);min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:#000;font-weight:700;cursor:pointer}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+.kopf{font-size:12px}.kopf nav{gap:13px}#menu div{left:auto;right:-70px}.kopf .marke{font-size:15px}
+.txt{width:min(24em,calc(100vw - var(--l) - var(--r)))}
+.mit .txt{bottom:calc(env(safe-area-inset-bottom,0px) + 90px)}
+.beleg{left:var(--l);right:var(--r);top:calc(env(safe-area-inset-top,0px) + 74px);bottom:auto;display:grid;grid-template-columns:min(60vw,300px) minmax(0,1fr);gap:10px;align-items:end}.beleg figcaption{margin:0;line-height:1.16}
+#preis{top:auto;bottom:25%}
+#tafel .rad{height:auto;width:118%;right:-34%;top:7%}#tafel .heck{width:46%;top:5.5%}#tafel .dues{display:none}
+.spalten{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.shot{scroll-margin-top:-42svh}#start{scroll-margin-top:0}
+
+/* ---------- Fassung fuers Handy (hochkant) ---------- */
+[data-k=handy]{--preisF:#0b1013;--preisT:#f4f7f7;--akz:#f2210f;--grund:#8a9da5;--auf:#0b1013}
+[data-k=handy] :is(.txt p,.spalten){font-weight:420}
+/* die Begruessung ist laenger als die anderen Ueberschriften, deshalb kleiner. So bleiben die Fuesse der Drohne frei */
+[data-k=handy] h1{font-size:clamp(14.5px,4.05vw,24px);letter-spacing:-.02em}
+@media(max-height:700px){[data-k=handy] h1{font-size:clamp(13px,3.75vw,20px)}[data-k=handy] #start .txt{gap:6px}}
+/* Angaben in zwei Spalten auf verschwommenem Weiss */
+[data-k=handy] .etikett{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);background:var(--milch);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+[data-k=handy] .etikett dl{padding:8px 10px;gap:2px 30px;font-size:13px;font-weight:260;line-height:1.22}[data-k=handy] .etikett dl>div{justify-content:space-between;gap:10px}
+[data-k=handy] .band{background:#a9b9be}[data-k=handy] #kontakt,[data-k=handy] footer{background:var(--akz)}
+/* nur das grosse Wort ist cyan, die Adresse steht duenn und schwarz darunter */
+[data-k=handy]{--gegen:#2ef1ff}[data-k=handy] #kontakt .mail{color:#0b1013;font-weight:420;font-size:clamp(17px,4.7vw,26px)}
+/* ---------- beide: Hintergrund im Studio, mit feinem Korn, sonst sieht man im Verlauf Streifen ---------- */
+#grund{background:radial-gradient(75% 60% at 62% 104%,rgba(226,234,235,.55),transparent 72%),linear-gradient(103deg,#52636b 0%,#758a93 34%,#a3b5bb 72%,#c2cfd2 100%)}
+#grund::after{content:"";position:absolute;inset:0;background:var(--korn);opacity:.045;mix-blend-mode:overlay}
+
+/* ---------- Fassung fuer den Rechner (quer) ---------- */
+[data-k=rechner]{--akz:#f2210f;--grund:#8799a1;--tinteU:#0b1013;--auf:#0b1013}
+[data-k=rechner] :is(h1,h2){font-weight:740}[data-k=rechner] h1{font-size:clamp(16px,min(1.7vw,3.05vh),27px)}[data-k=rechner] .satz{font-weight:700}[data-k=rechner] .txt p{font-weight:290}[data-k=rechner] .spalten{font-weight:330}
+/* auf Filmen ist der Knopf immer weiss mit dunkler Schrift */
+[data-k=rechner][data-t=film]{--knopfT:#12181c}
+/* Angaben als eine Reihe ueber der grossen Schrift, Bezeichnung duenn, Wert fett */
+[data-k=rechner] .etikett{color:var(--text);font-size:clamp(13px,1.02vw,16.5px);font-weight:290;line-height:1.2;top:calc(env(safe-area-inset-top,0px) + clamp(66px,8.6vh,84px))}
+[data-k=rechner] .etikett dl{grid-template-columns:repeat(var(--n,6),auto);justify-content:space-between;gap:0 clamp(14px,2.2vw,36px)}[data-k=rechner] .etikett dl:is([style*='--n: 1'],[style*='--n:1'],[style*='--n:2'],[style*='--n: 2'],[style*='--n:3'],[style*='--n: 3']){justify-content:start;gap:0 7vw}[data-k=rechner] .etikett dl>div{gap:.5em}[data-k=rechner] .etikett dd{font-weight:680}
+[data-k=rechner] #preis{top:calc(env(safe-area-inset-top,0px) + clamp(100px,14vh,132px))}
+[data-k=rechner] .band{background:var(--akz);color:#0b1013}[data-k=rechner] #kontakt,[data-k=rechner] footer{background:#0b1013;color:#e9eeef}[data-k=rechner] #kontakt{color:var(--gegen)}
+/* schmale Fenster: die Angaben ruecken unter den Text */
+@media(max-width:900px){[data-k=rechner] .etikett{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}[data-k=rechner] .etikett dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;font-size:13px}[data-k=rechner] #preis{top:auto}}
+/* Handy quer gehalten: wenig Hoehe, deshalb nur die grosse Schrift und die Angaben in einer Reihe */
+@media(max-height:480px){
+[data-k=rechner] .mit .txt,[data-k=rechner] .beleg,[data-k=rechner] #schirme .txt p,[data-k=rechner] #start .txt p{display:none}
+[data-k=rechner] .etikett{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+[data-k=rechner] .etikett dl{font-size:12px;grid-template-columns:repeat(var(--n,6),auto);justify-content:space-between;gap:0 12px}
+[data-k=rechner] h1{font-size:15px}[data-k=rechner] #preis{top:58px;bottom:auto;width:86px;font-size:13px}[data-k=rechner] #preis small{font-size:10px}
+}
+
+</style>
+</head>
+<body>
+<header class="kopf" id="nav">
+  <div><a class="marke" href="#start" aria-label="Sten Witt, nach oben"></a></div>
+  <nav aria-label="Hauptmenü">
+    <details id="menu"><summary>Arbeiten</summary><div></div></details>
+    <a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<main>
+<div id="stage">
+  <div id="track"><div id="view">
+    <div id="grund" aria-hidden="true"></div>
+    <canvas id="hinten" aria-hidden="true"></canvas>
+    <div id="tafel" aria-hidden="true"><div class="in"><img class="rad" src="img/skizze-rad.webp" alt=""><img class="heck" src="img/skizze-heck.webp" alt=""><img class="dues" src="img/skizze-duesen.webp" alt=""></div></div>
+    <canvas id="c" tabindex="0" role="img" aria-label="3D-Szene mit einem Modell von Sten Witt, mit den Pfeiltasten drehbar"></canvas>
+    <canvas id="vorn" aria-hidden="true"></canvas>
+    <div id="schleier" aria-hidden="true"></div>
+    <div id="bilder" aria-hidden="true"></div>
+    <div id="vids" aria-hidden="true"></div>
+    <div id="laden" aria-hidden="true"><p>0 %</p></div>
+    <p id="preis"></p>
+    <p id="fail" hidden>Für die beweglichen Modelle braucht dein Browser WebGL.</p>
+  </div></div>
+
+</div>
+
+<section class="band" id="ueber">
+  <canvas class="muster" aria-hidden="true"></canvas>
+  <div class="in">
+    <h2 class="satz"></h2>
+    <div class="spalten"></div>
+  </div>
+</section>
+
+<section class="band" id="kontakt">
+  <canvas class="muster" aria-hidden="true"></canvas>
+  <div class="in">
+    <h2></h2>
+    <div class="post"></div>
+  </div>
+</section>
+</main>
+
+<footer><div>
+  <span></span>
+  <details><summary>Impressum</summary><p></p></details>
+  <a href="#start">Nach oben</a>
+</div></footer>
+<dialog id="kino" aria-label="Film"><button type="button">Schließen</button><video controls playsinline></video></dialog>
+
+<script src="inhalt.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/GLTFLoader.js"></script>
+<script src="js/seite.js"></script>
+</body>
+</html>
